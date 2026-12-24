@@ -94,9 +94,9 @@ class Cs5529:
     // Read it. This automatically clears the done flag.
     return read-register_ CONVERSION_
 
-  read --vref/2.5 -> float:
-    range := 2**16  // 16-bit ADC.
+  read --vref/float=2.5 -> float:
+    range := 1 << 16  // 16-bit ADC.
     raw := (read --raw) >> 8 // discard optional 8 bits of status
 
-    return (raw / range) * vref
+    return raw * vref / range
 
